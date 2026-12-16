@@ -56,7 +56,7 @@ export default function Studio() {
         <Link to="/about" className="cta-card">
           <div>
             <span className="section-head__label">About</span>
-            <p className="cta-card__title">depaier를 만드는 사람이 궁금하다면</p>
+            <p className="cta-card__title">depaier를 만드는 사람이 궁금하다면?</p>
           </div>
           <span className="cta-card__arrow" aria-hidden="true">
             <ArrowRight size={22} />
