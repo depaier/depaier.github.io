@@ -47,7 +47,7 @@ export function AppIcon({ app, size = 48 }: { app: StudioApp; size?: number }) {
 export function Phone({ src, alt }: { src: string; alt: string }) {
   const [failed, setFailed] = useState(false);
   return (
-    <div className="phone">
+    <div className="phone" onContextMenu={(e) => e.preventDefault()}>
       <div className="phone__screen">
         {failed ? (
           <div className="phone__placeholder">
@@ -55,11 +55,11 @@ export function Phone({ src, alt }: { src: string; alt: string }) {
             <span>Coming soon</span>
           </div>
         ) : (
-          <img src={src} alt={alt} loading="lazy" onError={() => setFailed(true)} />
+          <img src={src} alt={alt} loading="lazy" draggable={false} onError={() => setFailed(true)} />
         )}
       </div>
       {/* 실제 아이폰 프레임(화면 영역 투명)을 스크린샷 위에 얹음 */}
-      <img className="phone__frame" src="/device/iphone-frame.png" alt="" aria-hidden="true" />
+      <img className="phone__frame" src="/device/iphone-frame.png" alt="" aria-hidden="true" draggable={false} />
     </div>
   );
 }

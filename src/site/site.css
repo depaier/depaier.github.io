@@ -289,6 +289,10 @@ body:has(.site) {
   height: 100%;
   object-fit: cover;
   object-position: top;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .phone__placeholder {
