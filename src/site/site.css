@@ -86,9 +86,18 @@ body:has(.site) {
 }
 
 .site-header__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 22px;
   font-weight: 700;
   letter-spacing: -0.03em;
+}
+
+.site-header__logo img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
 }
 
 .site-header nav {

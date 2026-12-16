@@ -36,6 +36,7 @@ export default function SiteLayout() {
       <div className="site">
         <header className="site-header">
           <Link to="/" className="site-header__logo">
+            <img src="/brand/logo-28.png" srcSet="/brand/logo-56.png 2x, /brand/logo-84.png 3x" alt="" aria-hidden="true" width={28} height={28} />
             depaier
           </Link>
           <nav aria-label="주요 메뉴">
