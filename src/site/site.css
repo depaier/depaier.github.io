@@ -677,6 +677,14 @@ a.work-row:hover .work-row__arrow {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   transform: translateX(-50%);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+/* 아래로 스크롤하면 화면 아래로 미끄러져 숨김 */
+.theme-toggle--hidden {
+  transform: translate(-50%, calc(100% + 28px));
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* 선택 표시 알약: 버튼 사이를 미끄러지듯 이동 */
@@ -923,6 +931,7 @@ a.work-row:hover .work-row__arrow {
   .profile-ring__text {
     animation: none;
   }
+  .theme-toggle,
   .theme-toggle__thumb,
   .theme-toggle button svg {
     transition: none;

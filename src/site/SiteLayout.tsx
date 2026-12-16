@@ -32,7 +32,7 @@ export default function SiteLayout() {
   useRouteEffects();
 
   return (
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+    <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
       <div className="site">
         <header className="site-header">
           <Link to="/" className="site-header__logo">

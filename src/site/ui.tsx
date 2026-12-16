@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTheme } from "next-themes";
 import { useReducedMotion } from "motion/react";
 import { Download, Moon, PenTool, Sun } from "lucide-react";
@@ -82,10 +82,37 @@ export function StoreButton({ app }: { app: StudioApp }) {
   );
 }
 
+/** 아래로 스크롤하면 true(숨김), 위로 스크롤하거나 맨 위면 false(표시) */
+function useHideOnScrollDown() {
+  const [hidden, setHidden] = useState(false);
+
+  useEffect(() => {
+    let lastY = window.scrollY;
+    let frame = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const y = window.scrollY;
+        if (y < 80) setHidden(false);
+        else if (Math.abs(y - lastY) > 6) setHidden(y > lastY);
+        lastY = y;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return hidden;
+}
+
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
   const reduce = useReducedMotion();
   const timer = useRef<number | undefined>(undefined);
+  const hidden = useHideOnScrollDown();
 
   const change = (next: "light" | "dark") => {
     if (next === resolvedTheme) return;
@@ -101,7 +128,13 @@ export function ThemeToggle() {
 
   return (
     <div
-      className={resolvedTheme === "dark" ? "theme-toggle theme-toggle--dark" : "theme-toggle"}
+      className={[
+        "theme-toggle",
+        resolvedTheme === "dark" && "theme-toggle--dark",
+        hidden && "theme-toggle--hidden",
+      ]
+        .filter(Boolean)
+        .join(" ")}
       role="group"
       aria-label="테마 선택"
     >
