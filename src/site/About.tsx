@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, Copy, Instagram, Mail } from "lucide-react";
 import {
   EMAIL,
@@ -12,7 +12,46 @@ import {
 } from "./data";
 import { AppIcon, GithubIcon, SectionHead, ThreadsIcon } from "./ui";
 
+const RING_R = 82;
+const RING_C = 2 * Math.PI * RING_R;
+const RING_TEXT = "AVAILABLE FOR WORK • AVAILABLE FOR WORK • ";
+
+/**
+ * textLength는 남는 길이를 글자 "사이"에만 나눠서 원의 이음매(마지막 • 뒤)만 간격이 좁아짐.
+ * 폰트 로드 후 가운데 • 뒤 간격과 이음매 간격을 재서 둘이 같아지도록 textLength를 줄임.
+ */
+function useEvenRingLength(ref: React.RefObject<SVGTextPathElement | null>) {
+  const [length, setLength] = useState(RING_C);
+
+  useEffect(() => {
+    let cancelled = false;
+    document.fonts.ready.then(() => {
+      const t = ref.current;
+      if (cancelled || !t) return;
+      // 경로는 왼쪽(180°)에서 시작해 시계 방향으로 돈다 → 점을 경로상 거리로 변환
+      const along = (p: DOMPoint) => {
+        const a = Math.atan2(p.y - 100, p.x - 100) - Math.PI;
+        return (((a % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) * RING_R;
+      };
+      const n = t.getNumberOfChars();
+      const first = RING_TEXT.indexOf("•");
+      const last = RING_TEXT.lastIndexOf("•");
+      const mid = along(t.getStartPositionOfChar(first + 2)) - along(t.getEndPositionOfChar(first));
+      const seam = RING_C - along(t.getEndPositionOfChar(last));
+      const cut = ((mid - seam) * (n - 1)) / n;
+      if (Math.abs(cut) > 0.1) setLength(RING_C - cut);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [ref]);
+
+  return length;
+}
+
 function ProfileRing() {
+  const textRef = useRef<SVGTextPathElement>(null);
+  const textLength = useEvenRingLength(textRef);
   return (
     <div className="profile-ring">
       <svg className="profile-ring__text" viewBox="0 0 200 200" aria-hidden="true">
@@ -20,8 +59,9 @@ function ProfileRing() {
           <path id="ring-path" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0" />
         </defs>
         <text>
-          <textPath href="#ring-path" textLength="514">
-            AVAILABLE FOR WORK • AVAILABLE FOR WORK •{" "}
+          {/* 끝 공백이 사라지지 않게 white-space: pre */}
+          <textPath ref={textRef} href="#ring-path" textLength={textLength} style={{ whiteSpace: "pre" }}>
+            {RING_TEXT}
           </textPath>
         </text>
       </svg>
