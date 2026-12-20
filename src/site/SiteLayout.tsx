@@ -8,7 +8,7 @@ import "./site.css";
 
 const TITLES: Record<string, string> = {
   "/": "depaier — 오늘의 순간을, 오래 남도록",
-  "/about": "About — depaier, App Developer",
+  "/about": "About — depaier, Developer",
 };
 
 function useRouteEffects() {

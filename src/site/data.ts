@@ -76,11 +76,11 @@ export const strengths = [
   },
   {
     title: "Web Development",
-    body: "React·Next.js로 랜딩과 웹 서비스를 만들고 배포, SEO까지 챙깁니다.",
+    body: "React · Next.js로 랜딩과 웹 서비스를 만들고 배포, SEO까지 챙깁니다.",
   },
   {
     title: "Vibe Coding",
-    body: "Claude Code·Antigravity와 함께 아이디어를 빠르게 동작하는 제품으로 옮깁니다.",
+    body: "Claude Code · Antigravity와 함께 아이디어를 빠르게 동작하는 제품으로 옮깁니다.",
   },
 ];
 
@@ -92,6 +92,7 @@ export const stats = [
 
 export const tools = [
   "Swift / SwiftUI",
+  "UIKit",
   "React Native",
   "Expo",
   "React",
@@ -101,5 +102,4 @@ export const tools = [
   "Figma",
   "Claude Code",
   "Antigravity",
-  "Blender",
 ];
